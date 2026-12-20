@@ -78,12 +78,14 @@ class NotificationSection extends ConsumerWidget {
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    '$messageCount개',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: notificationSettings.isReminderEnabled
-                          ? colorScheme.onSurfaceVariant
-                          : colorScheme.outline,
+                  Flexible(
+                    child: Text(
+                      '$messageCount개',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: notificationSettings.isReminderEnabled
+                            ? colorScheme.onSurfaceVariant
+                            : colorScheme.outline,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 4),

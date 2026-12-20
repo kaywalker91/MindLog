@@ -64,12 +64,14 @@ class _SummaryChip extends StatelessWidget {
         children: [
           Icon(icon, size: 14, color: foregroundColor),
           const SizedBox(width: 4),
-          Text(
-            label,
-            style: TextStyle(
-              color: foregroundColor,
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
+          Flexible(
+            child: Text(
+              label,
+              style: TextStyle(
+                color: foregroundColor,
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],

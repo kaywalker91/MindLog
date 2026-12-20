@@ -66,8 +66,8 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
               padding: EdgeInsets.only(
-                left: 16,
-                right: 16,
+                left: ResponsiveUtils.contentSidePadding(context),
+                right: ResponsiveUtils.contentSidePadding(context),
                 top: 12,
                 bottom: ResponsiveUtils.bottomSafeAreaPadding(
                   context,

@@ -41,6 +41,11 @@ class _WriteFabState extends State<WriteFab> {
             curve: Curves.easeOut,
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 100),
+              constraints: BoxConstraints(
+                maxWidth:
+                    MediaQuery.of(context).size.width -
+                    kFloatingActionButtonMargin * 2,
+              ),
               decoration: BoxDecoration(
                 borderRadius: borderRadius,
                 boxShadow: [
@@ -84,10 +89,12 @@ class _WriteFabState extends State<WriteFab> {
                         color: Theme.of(context).colorScheme.onPrimary,
                       ),
                       const SizedBox(width: 8),
-                      Text(
-                        '오늘 기록하기',
-                        style: AppTextStyles.button.copyWith(
-                          color: Theme.of(context).colorScheme.onPrimary,
+                      Flexible(
+                        child: Text(
+                          '오늘 기록하기',
+                          style: AppTextStyles.button.copyWith(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                          ),
                         ),
                       ),
                     ],

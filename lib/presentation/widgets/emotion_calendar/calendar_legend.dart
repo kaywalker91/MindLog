@@ -9,24 +9,28 @@ class CalendarLegend extends StatelessWidget {
   Widget build(BuildContext context) {
     final statsTokens = StatisticsThemeTokens.of(context);
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        Text(
-          '마음의 정원',
-          style: TextStyle(color: statsTokens.textTertiary, fontSize: 10),
-        ),
-        const SizedBox(width: 8),
-        _buildLegendItem('🌱'),
-        _buildLegendArrow(statsTokens.textTertiary),
-        _buildLegendItem('🌿'),
-        _buildLegendArrow(statsTokens.textTertiary),
-        _buildLegendItem('🌷'),
-        _buildLegendArrow(statsTokens.textTertiary),
-        _buildLegendItem('🌸'),
-        _buildLegendArrow(statsTokens.textTertiary),
-        _buildLegendItem('🌻'),
-      ],
+    return SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: WrapAlignment.end,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(
+            '마음의 정원',
+            style: TextStyle(color: statsTokens.textTertiary, fontSize: 10),
+          ),
+          const SizedBox(width: 8),
+          _buildLegendItem('🌱'),
+          _buildLegendArrow(statsTokens.textTertiary),
+          _buildLegendItem('🌿'),
+          _buildLegendArrow(statsTokens.textTertiary),
+          _buildLegendItem('🌷'),
+          _buildLegendArrow(statsTokens.textTertiary),
+          _buildLegendItem('🌸'),
+          _buildLegendArrow(statsTokens.textTertiary),
+          _buildLegendItem('🌻'),
+        ],
+      ),
     );
   }
 

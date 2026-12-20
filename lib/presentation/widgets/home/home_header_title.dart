@@ -12,12 +12,16 @@ class HomeHeaderTitle extends StatelessWidget {
       children: [
         Text('😊', style: TextStyle(fontSize: 22)),
         SizedBox(width: 8),
-        Text(
-          'MindLog',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.3,
+        Flexible(
+          child: Text(
+            'MindLog',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.3,
+            ),
           ),
         ),
       ],

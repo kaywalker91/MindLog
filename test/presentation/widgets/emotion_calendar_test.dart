@@ -316,7 +316,8 @@ void main() {
         // 1부터 30까지 날짜가 표시되어야 함 (2024년 6월)
         expect(find.text('1'), findsWidgets);
         expect(find.text('15'), findsOneWidget);
-        expect(find.text('30'), findsOneWidget);
+        // 첫 주에 걸친 5월 30일과 마지막 주의 6월 30일
+        expect(find.text('30'), findsNWidgets(2));
       });
     });
 

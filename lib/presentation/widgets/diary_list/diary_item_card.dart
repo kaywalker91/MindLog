@@ -112,11 +112,13 @@ class DiaryItemCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Text(
-                DateFormatter.formatListDate(diary.createdAt),
-                style: AppTextStyles.bodySmall.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                  fontWeight: FontWeight.bold,
+              Flexible(
+                child: Text(
+                  DateFormatter.formatListDate(diary.createdAt),
+                  style: AppTextStyles.bodySmall.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
               if (diary.hasImages) ...[

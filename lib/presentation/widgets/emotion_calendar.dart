@@ -189,7 +189,8 @@ class _EmotionCalendarState extends State<EmotionCalendar> {
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 7,
-        childAspectRatio: 1,
+        // 달력 높이가 고정이므로 칸 높이도 고정해야 넓은 화면에서 잘리지 않는다
+        mainAxisExtent: _cellSize,
         mainAxisSpacing: 4,
         crossAxisSpacing: 0,
       ),

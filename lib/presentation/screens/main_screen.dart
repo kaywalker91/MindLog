@@ -8,6 +8,7 @@ import '../../core/services/notification_permission_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/theme/statistics_theme_tokens.dart';
+import '../../core/utils/responsive_utils.dart';
 import '../providers/app_info_provider.dart';
 import '../providers/app_upgrade_check_provider.dart';
 import '../providers/ui_state_providers.dart';
@@ -146,8 +147,8 @@ class _MainScreenState extends ConsumerState<MainScreen> {
   @override
   Widget build(BuildContext context) {
     final selectedIndex = ref.watch(selectedTabIndexProvider);
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isCompact = screenWidth < 360;
+    final isCompact = ResponsiveUtils.isCompact(context);
+    final sidePadding = ResponsiveUtils.contentSidePadding(context);
 
     return PopScope(
       canPop: false, // 모든 pop 이벤트 인터셉트
@@ -181,9 +182,9 @@ class _MainScreenState extends ConsumerState<MainScreen> {
             top: false,
             child: Padding(
               padding: EdgeInsets.fromLTRB(
-                isCompact ? 12 : 16,
+                sidePadding,
                 0,
-                isCompact ? 12 : 16,
+                sidePadding,
                 isCompact ? 8 : 12,
               ),
               child: _buildNavigationBar(

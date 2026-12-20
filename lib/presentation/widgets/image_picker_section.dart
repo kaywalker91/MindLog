@@ -46,13 +46,14 @@ class ImagePickerSection extends StatelessWidget {
               color: colorScheme.onSurfaceVariant,
             ),
             const SizedBox(width: 8),
-            Text(
-              '사진 첨부',
-              style: AppTextStyles.bodySmall.copyWith(
-                color: colorScheme.onSurfaceVariant,
+            Expanded(
+              child: Text(
+                '사진 첨부',
+                style: AppTextStyles.bodySmall.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
               ),
             ),
-            const Spacer(),
             Text(
               '${imagePaths.length}/${AppConstants.maxImagesPerDiary}',
               style: AppTextStyles.label.copyWith(
