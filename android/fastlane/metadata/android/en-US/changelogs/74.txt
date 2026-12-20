@@ -1,0 +1,3 @@
+• Text no longer gets cut off or overlaps on small screens or with large font settings.
+• On wide screens such as tablets, content is centered for easier reading.
+• In dark mode, dates with diary entries are now easy to read on the calendar.
