@@ -102,7 +102,53 @@ void main() {
       expect(decoration.color, tokens.calendarTodayBackground);
       expect(border.top.color, tokens.calendarTodayBorder);
     });
+
+    for (final (name, theme) in [
+      ('라이트', AppTheme.lightTheme),
+      ('다크', AppTheme.darkTheme),
+    ]) {
+      for (final score in const [2.0, 4.0, 6.0, 8.0, 10.0]) {
+        testWidgets('$name 모드 · $score점 기록 칸의 평일 숫자가 읽혀야 한다', (tester) async {
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: theme,
+              home: Scaffold(
+                body: DayCell(
+                  date: DateTime(2026, 1, 14), // 수요일
+                  score: score,
+                  isCurrentMonth: true,
+                  isToday: false,
+                  isFuture: false,
+                  onTap: null,
+                  emojiSize: 16,
+                  dateFontSize: 12,
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          final background = _findBoxDecoration(
+            tester,
+            (box) =>
+                box.border is Border &&
+                (box.border! as Border).top.width == 0.8,
+          ).color!;
+          final text = tester.widget<Text>(find.text('14')).style!.color!;
+
+          expect(_contrastRatio(text, background), greaterThanOrEqualTo(4.5));
+        });
+      }
+    }
   });
+}
+
+double _contrastRatio(Color a, Color b) {
+  final aLum = a.computeLuminance();
+  final bLum = b.computeLuminance();
+  final lighter = aLum > bLum ? aLum : bLum;
+  final darker = aLum > bLum ? bLum : aLum;
+  return (lighter + 0.05) / (darker + 0.05);
 }
 
 BoxDecoration _findBoxDecoration(

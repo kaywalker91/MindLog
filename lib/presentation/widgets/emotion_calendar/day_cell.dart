@@ -208,6 +208,10 @@ class _DayCellState extends State<DayCell> {
       // 일요일
       return statsTokens.coralAccent;
     }
+    // 기록 칸 바탕은 다크 모드에서도 밝은 색이라 어두운 글자를 쓴다
+    if (widget.score != null && widget.isCurrentMonth && !widget.isFuture) {
+      return StatisticsThemeTokens.light.textPrimary;
+    }
     return statsTokens.textPrimary;
   }
 
