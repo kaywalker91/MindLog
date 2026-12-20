@@ -27,24 +27,33 @@ class SettingsItem extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        child: Row(
-          children: [
-            Icon(
-              icon,
-              size: 24,
-              color: titleColor ?? colorScheme.onSurfaceVariant,
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Text(
-                title,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: titleColor ?? colorScheme.onSurface,
+        child: LayoutBuilder(
+          builder: (context, constraints) => Row(
+            children: [
+              Icon(
+                icon,
+                size: 24,
+                color: titleColor ?? colorScheme.onSurfaceVariant,
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Text(
+                  title,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: titleColor ?? colorScheme.onSurface,
+                  ),
                 ),
               ),
-            ),
-            trailing ?? Icon(Icons.chevron_right, color: colorScheme.outline),
-          ],
+              const SizedBox(width: 8),
+              // 글자를 키워도 제목 자리가 남도록 오른쪽 값은 절반까지만 쓴다
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: constraints.maxWidth / 2),
+                child:
+                    trailing ??
+                    Icon(Icons.chevron_right, color: colorScheme.outline),
+              ),
+            ],
+          ),
         ),
       ),
     );

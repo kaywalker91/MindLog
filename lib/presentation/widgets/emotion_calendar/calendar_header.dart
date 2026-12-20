@@ -38,12 +38,15 @@ class CalendarHeader extends StatelessWidget {
             padding: EdgeInsets.zero,
           ),
         ),
-        Text(
-          '${focusedMonth.year}년 ${focusedMonth.month}월',
-          style: TextStyle(
-            color: statsTokens.textPrimary,
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
+        Flexible(
+          child: Text(
+            '${focusedMonth.year}년 ${focusedMonth.month}월',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: statsTokens.textPrimary,
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
         Row(

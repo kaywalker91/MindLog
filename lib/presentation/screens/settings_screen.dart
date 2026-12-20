@@ -25,8 +25,8 @@ class SettingsScreen extends ConsumerWidget {
         ),
         body: ListView(
           padding: EdgeInsets.only(
-            left: 16,
-            right: 16,
+            left: ResponsiveUtils.contentSidePadding(context),
+            right: ResponsiveUtils.contentSidePadding(context),
             top: 16,
             bottom: ResponsiveUtils.bottomSafeAreaPadding(context, extra: 32),
           ),

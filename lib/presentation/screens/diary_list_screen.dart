@@ -140,8 +140,8 @@ class _DiaryListScreenState extends ConsumerState<DiaryListScreen> {
       },
       child: ListView.separated(
         padding: EdgeInsets.only(
-          left: 16,
-          right: 16,
+          left: ResponsiveUtils.contentSidePadding(context),
+          right: ResponsiveUtils.contentSidePadding(context),
           top: 16,
           bottom: ResponsiveUtils.bottomSafeAreaPadding(context, extra: 80),
         ),

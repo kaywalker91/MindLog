@@ -46,11 +46,13 @@ class ActionItemsSection extends StatelessWidget {
                 size: 20,
               ),
               const SizedBox(width: 8),
-              Text(
-                '오늘의 마음 챙김 미션',
-                style: AppTextStyles.subtitle.copyWith(
-                  color: AppColors.actionAmberDark,
-                  fontWeight: FontWeight.bold,
+              Flexible(
+                child: Text(
+                  '오늘의 마음 챙김 미션',
+                  style: AppTextStyles.subtitle.copyWith(
+                    color: AppColors.actionAmberDark,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ],

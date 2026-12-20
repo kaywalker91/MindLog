@@ -176,8 +176,8 @@ class _PeriodChips extends ConsumerWidget {
         ? Duration.zero
         : Duration(milliseconds: statsTokens.microMotionMs);
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    return Wrap(
+      runSpacing: 6,
       children: StatisticsPeriod.values.map((period) {
         final isSelected = period == selectedPeriod;
         return Padding(
@@ -262,12 +262,14 @@ class _ProudBadge extends StatelessWidget {
             Text(emoji!, style: const TextStyle(fontSize: 12)),
             const SizedBox(width: 4),
           ],
-          Text(
-            label,
-            style: TextStyle(
-              color: textColor,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
+          Flexible(
+            child: Text(
+              label,
+              style: TextStyle(
+                color: textColor,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
